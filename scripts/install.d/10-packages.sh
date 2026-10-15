@@ -2,13 +2,14 @@
 
 set -euo pipefail
 
-info  "Installing required packages"
+info "Installing required packages"
 
 apt-get update
 
 apt-get install -y \
     unbound \
     unbound-anchor \
+    dns-root-data \
     dnsutils \
     curl \
     wget \
