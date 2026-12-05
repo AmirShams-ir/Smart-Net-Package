@@ -1,0 +1,12 @@
+[Unit]
+Description=Automatic Smart Proxy Server Full Rebuild
+
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=24h
+AccuracySec=1s
+Persistent=true
+Unit=reload.service
+
+[Install]
+WantedBy=timers.target

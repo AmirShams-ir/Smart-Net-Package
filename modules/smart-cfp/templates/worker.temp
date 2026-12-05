@@ -1,0 +1,53 @@
+# ============================================================================
+# Smart Proxy Server - Worker Template
+# Stage 2 input for maker.sh
+#
+# One file = one Worker. Create worker1.conf, worker2.conf, ... as needed.
+# The [worker] section contains shared values. Each protocol section owns its
+# transport/security/path fields so unrelated combinations are never created.
+# ============================================================================
+
+[worker]
+Name=worker-01
+Host=example.workers.dev
+SNI=example.workers.dev
+Ports=443,8443,80,8080
+
+[vless]
+# VLESS credentials and options
+UUID=00000000-0000-0000-0000-000000000000
+Transport=tcp,ws,grpc
+Security=tls,none
+Flow=
+Fingerprint=chrome
+AllowInsecure=false
+ALPN=
+
+# Only used when Transport=ws
+WSPath=/sync
+WSHost=
+
+# Only used when Transport=grpc
+GRPCServiceName=
+
+# Optional VLESS Reality fields. Use Security=reality in a VLESS section
+# only after filling these values for a real Reality server.
+RealityPublicKey=
+RealityShortID=
+RealityServerName=
+
+[trojan]
+# Trojan credentials and options
+Password=
+Transport=tcp,ws,grpc
+Security=tls
+Fingerprint=chrome
+AllowInsecure=false
+ALPN=
+
+# Only used when Transport=ws
+WSPath=/trojan
+WSHost=
+
+# Only used when Transport=grpc
+GRPCServiceName=

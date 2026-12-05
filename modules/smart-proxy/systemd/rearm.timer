@@ -1,0 +1,13 @@
+[Unit]
+Description=Automatic Smart Proxy Rearm
+After=network-online.target
+Wants=network-online.target
+
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=15s
+AccuracySec=1s
+Unit=proxy-rearm.service
+
+[Install]
+WantedBy=timers.target

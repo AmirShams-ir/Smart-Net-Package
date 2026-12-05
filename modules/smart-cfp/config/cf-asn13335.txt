@@ -1,0 +1,6 @@
+# Cloudflare ASN source
+# AS13335 - Cloudflare, Inc.
+# Source: https://bgp.he.net/AS13335
+# The discovery engine currently consumes the official Cloudflare CIDR file.
+# This metadata file reserves AS13335 for future ASN-backed synchronization.
+AS13335
