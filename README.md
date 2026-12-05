@@ -1,355 +1,327 @@
 <div align="center">
 
-# 🚀 Smart DNS Server
+# 🍊 Smart Net Package
 
-### ⚡ A Lightweight, Fast and Intelligent DNS Server
-### powered by **Unbound + Smart Race Engine**
+### A Unified Suite of Intelligent Network Services for Linux
 
-![Linux](https://img.shields.io/badge/Linux-Debian%20%7C%20Armbian-blue?logo=linux)
-![Bash](https://img.shields.io/badge/Bash-100%25-green?logo=gnubash)
-![DNS](https://img.shields.io/badge/DNS-Unbound-orange)
-![License](https://img.shields.io/badge/License-Apache-red)
-![Version](https://img.shields.io/badge/version-1.0.0--beta1-blueviolet)
+**DNS • Cloudflare Proxy • Proxy Switching • Secure Gateway • Private Drive**
 
-Fast • Secure • Lightweight • Privacy First
+<p>
+  <img src="https://img.shields.io/badge/Platform-Debian%20%7C%20Ubuntu%20%7C%20Armbian-blue?logo=linux&logoColor=white" alt="Linux platforms">
+  <img src="https://img.shields.io/badge/Architecture-Modular-8A2BE2" alt="Modular architecture">
+  <img src="https://img.shields.io/badge/Installer-One--Command-2ea44f" alt="One-command installation">
+  <img src="https://img.shields.io/badge/Language-Bash%20%7C%20Shell-4EAA25?logo=gnubash&logoColor=white" alt="Shell">
+  <img src="https://img.shields.io/badge/License-Apache%202.0-red" alt="Apache 2.0">
+</p>
+
+**One package. Five services. One unified Linux experience.**
+
+[Features](#-the-five-services) • [Architecture](#-architecture) • [Installation](#-unified-installation) • [Project Structure](#-project-structure) • [Roadmap](#-roadmap)
 
 </div>
 
 ---
 
-# ⭐ Highlights
+## 🌐 What is Smart Net Package?
 
-- ⚡ Intelligent DNS Race Engine
-- 🔐 DNSSEC + DNS over TLS
-- 🛡 Access Control & Rate Limiting
-- 🚫 Multi-category DNS Blocking
-- 📊 Live DNS Traffic Monitor
-- 📈 Real-time Statistics
-- 🪶 Extremely Lightweight
-- ❤️ Privacy First
-- 🚀 Optimized for Raspberry Pi & Orange Pi
+**Smart Net Package** is a modular collection of intelligent network services designed to bring essential networking capabilities together on a single Linux system.
 
----
+It combines independent services for DNS optimization, Cloudflare-based proxy discovery, subscription-based proxy switching, secure remote access, and — in a future release — private network storage.
 
-# ✨ Features
+The project is designed for **Debian, Ubuntu, and Armbian** systems, from small single-board computers and thin clients to mini PCs, home servers, and VPS instances.
 
-- ⚡ Intelligent DNS Race Engine
-- 🚀 Automatic Fastest Resolver Selection
-- 🔒 DNSSEC Validation
-- 🔐 DNS over TLS (DoT)
-- 🌐 IPv4 And IPv6 Compatible
-- 🛡 Access Control Lists (ACL)
-- 🚦 DNS Rate Limiting
-- 🛡 Malware Blocking
-- 🚫 Ads Blocking
-- 🔞 Adult Content Blocking
-- 📱 Social Network Blocking
-- 🎯 Custom Blocklists
-- 📊 Live DNS Monitor
-- 📈 Statistics Dashboard
-- 🔄 Automatic Rearm Timer
-- ⚙️ Interactive Control Panel
-- 🪶 Optimized for Low-RAM Devices
-- 💾 Only Bash + Unbound
-- ❤️ Zero Cloud Dependency
+Rather than maintaining several unrelated installation workflows, Smart Net aims to provide one unified package and a **single-command installation experience**. Each service remains a separate module with its own code, configuration, runtime components, and documentation.
+
+### ✨ Design principles
+
+- 🧩 **Modular by design** — independent services with clearly separated responsibilities.
+- ⚙️ **Unified installation** — one package-level installation workflow for the available services.
+- 🪶 **Lightweight** — practical for small Linux devices and resource-constrained systems.
+- 🔧 **Independently manageable** — each service can evolve without turning the suite into one monolithic application.
+- 🔐 **Security and privacy conscious** — designed to keep network services under the operator's control.
+- 🚀 **Extensible** — new services and capabilities can be integrated over time.
 
 ---
 
-# 📸 Web-UI Panel
+## ⭐ The Five Services
 
-> Coming Soon
+Smart Net Package brings together five services. **Four are represented by existing module projects; Smart Drive is planned and has not been implemented yet.**
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+<h3>🌐 1. Smart DNS</h3>
+
+**Intelligent DNS resolution and protection**
+
+Powered by **Unbound** and the Smart Race Engine.
+
+- ⚡ Intelligent upstream resolver race
+- 🚀 Fast resolver selection and recovery
+- 🔐 DNSSEC validation
+- 🔒 DNS over TLS (DoT)
+- 🛡 ACL and DNS rate limiting
+- 🚫 Ads, malware, adult and social blocking
+- 📊 Live DNS monitor and statistics
+- ⚙️ Interactive control panel and automatic rearm
+
+[📖 Module documentation](modules/smart-dns/README.md)
+
+</td>
+<td width="50%" valign="top">
+
+<h3>☁️ 2. Smart CFP</h3>
+
+**Cloudflare Proxy discovery and optimization**
+
+An automated Cloudflare edge discovery and proxy configuration pipeline.
+
+- 🌍 Cloudflare edge IP discovery
+- 🧩 VLESS and Trojan candidate generation
+- 🩺 Protocol-aware connectivity validation
+- 📊 Download, upload and latency scoring
+- 🏆 Automatic winner selection
+- 🚀 Multi-instance sing-box forwarding
+- ⏱️ Scheduled pipeline rebuild
+
+[📖 Module documentation](modules/smart-cfp/README.md)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+<h3>🔀 3. Smart Proxy Switcher</h3>
+
+**Automatic selection of the best subscription node**
+
+Reads proxy nodes from a sing-box subscription, evaluates their health and selects the best-performing available node.
+
+- 📥 Subscription-based node extraction
+- 🔍 Node connectivity and health checks
+- 📈 Performance scoring
+- 🧠 Automatic best-node selection
+- 🔄 Adaptive switching and recovery
+- 🚀 SOCKS5 forwarding through the selected node
+- ⚙️ Automatic rearm and systemd integration
+
+[📖 Module documentation](modules/smart-proxy/README.md)
+
+</td>
+<td width="50%" valign="top">
+
+<h3>🌍 4. Smart Gateway</h3>
+
+**Secure remote access through Cloudflare Tunnel**
+
+A lightweight gateway for securely reaching private Linux services without exposing inbound ports.
+
+- ☁️ Cloudflare Named Tunnel
+- 🔐 SSH over HTTPS
+- 🌐 HTTP/2 transport
+- 🚫 No router port forwarding required
+- 🔄 Automatic tunnel recovery
+- 🩺 Built-in health check
+- ⚙️ systemd service integration
+
+[📖 Module documentation](modules/smart-gateway/README.md)
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+<h3>💾 5. Smart Drive <sup>PLANNED</sup></h3>
+
+**Private storage and file services for your network**
+
+Smart Drive is part of the Smart Net vision, but development has not started yet. Its module directory or future integration must not be interpreted as a working release.
+
+Planned direction:
+
+- 📁 Private network file storage
+- 🔐 Controlled access to personal files
+- 🌐 Network-based file access
+- 🔄 Integration with the Smart Net service ecosystem
+
+<em>Status: Planned — not yet implemented or installable.</em>
+
+</td>
+</tr>
+</table>
 
 ---
 
-# 🖥 Control Panel
+## 🧠 Architecture
 
+Smart Net Package is the **integration layer**. Its services are separate modules, not one large application.
+
+```mermaid
+flowchart TB
+    A["🍊 Smart Net Package"] --> B["Unified Installer & Manager"]
+
+    B --> C["🌐 Smart DNS"]
+    B --> D["☁️ Smart CFP"]
+    B --> E["🔀 Smart Proxy Switcher"]
+    B --> F["🌍 Smart Gateway"]
+    B -. "Future module" .-> G["💾 Smart Drive"]
+
+    C --> C1["Unbound · Race · DNSSEC · DoT"]
+    D --> D1["Edge Discovery · Maker · Validator · Scoring"]
+    E --> E1["Subscription · Health · Selection · SOCKS5"]
+    F --> F1["Cloudflare Tunnel · Secure SSH"]
+    G --> G1["Private Storage · File Services"]
 ```
-==================================================
-           Smart DNS Control Panel
-==================================================
 
-1) Live DNS Monitor
+### Independent modules, unified experience
 
-2) Block Manager
+Each service owns its internal implementation and service-specific configuration. The package-level installer is responsible for coordinating the installation of available modules and providing a consistent entry point.
 
-3) Config Manager
+This separation makes it possible to:
 
-4) Security Manager
-
-5) Rearm Manager
-
-6) Statistics
-
-7) Install WebUI
-
-8) Update Script
-
-9) Uninstall Script
-
-0) Exit Script
-
-```
+- install and maintain services as distinct components;
+- update one module without redesigning the others;
+- keep module-specific documentation close to its source;
+- add future services without restructuring the entire suite.
 
 ---
 
-# 📂 Project Structure
+## ⚙️ Unified Installation
 
-```
-Smart-DNS-Server
+Smart Net Package is being developed around a **one-command Linux installation workflow**.
+
+The package-level installer will detect the host environment, prepare shared prerequisites, and coordinate installation of the available service modules.
+
+### Target platforms
+
+| Platform | Target |
+|---|---|
+| Debian | Supported distribution family |
+| Ubuntu | Supported distribution family |
+| Armbian | Supported distribution family |
+| ARM single-board computers | Target hardware |
+| x86 / x86-64 mini PCs and thin clients | Target hardware |
+| Linux VPS and servers | Target hardware |
+
+Actual compatibility depends on each module's dependencies, architecture, and release status.
+
+> **Development status:** The unified package installer and manager are part of the integration work. Until that work is complete, use each module's own installation instructions. Smart Drive is not yet available for installation.
+
+---
+
+## 📂 Project Structure
+
+The repository is organized around independent service modules:
+
+```text
+Smart-Net-Package/
 │
-├── blocklists/
-│   ├── ADS
-│   ├── ADULTS
-│   ├── MALWARE
-│   ├── SOCIAL
-│   └── CUSTOM
+├── modules/
+│   ├── smart-dns/       # Unbound-based intelligent DNS
+│   │   ├── config/
+│   │   ├── lib/
+│   │   ├── scripts/
+│   │   ├── systemd/
+│   │   ├── blocklists/
+│   │   ├── install.sh
+│   │   ├── panel.sh
+│   │   └── README.md
+│   │
+│   ├── smart-cfp/       # Cloudflare Proxy discovery pipeline
+│   │   ├── config/
+│   │   ├── docs/
+│   │   ├── lib/
+│   │   ├── systemd/
+│   │   ├── templates/
+│   │   ├── scanner.sh
+│   │   ├── maker.sh
+│   │   ├── validator.sh
+│   │   ├── score.sh
+│   │   ├── forwarder.sh
+│   │   └── README.md
+│   │
+│   ├── smart-proxy/     # sing-box Proxy Switcher
+│   │   ├── config/
+│   │   ├── lib/
+│   │   ├── profile/
+│   │   ├── systemd/
+│   │   ├── install.sh
+│   │   └── README.md
+│   │
+│   └── smart-gateway/   # Cloudflare Tunnel Gateway
+│       ├── cloudflare/
+│       ├── public/
+│       ├── scripts/
+│       └── README.md
 │
-├── config/
-│
-├── lib/
-│
-├── scripts/install.d/
-│
-├── systemd/
-│
-├── panel.sh
-├── install.sh
-├── update.sh
-├── uninstall.sh
-└── rearm.sh
+├── LICENSE
+├── CHANGELOG.md
+└── README.md
 ```
 
----
-
-# 🚀 Installation
-
-```bash
-git clone https://github.com/AmirShams-ir/Smart-DNS-Server.git
-
-cd Smart-DNS-Server
-
-sudo bash install.sh
-```
+*Smart Drive and the package-level installer/manager will be added as their implementation progresses.*
 
 ---
 
-# 🔄 Update
+## 📚 Module Documentation
 
-```bash
-sudo bash update.sh
-```
+| Module | Responsibility | Documentation |
+|---|---|---|
+| Smart DNS | Intelligent DNS, filtering and security | [README](modules/smart-dns/README.md) |
+| Smart CFP | Cloudflare edge discovery and proxy pipeline | [README](modules/smart-cfp/README.md) |
+| Smart Proxy Switcher | Subscription node selection and SOCKS forwarding | [README](modules/smart-proxy/README.md) |
+| Smart Gateway | Cloudflare Tunnel and secure remote access | [README](modules/smart-gateway/README.md) |
+| Smart Drive | Future private storage service | Planned |
 
-# ❌ Uninstall
-
-```bash
-sudo bash uninstall.sh
-```
-
-# 🔄 Automatic Rearm
-
-Automatic Rearm is controlled by `config/defaults.conf` and synchronized with systemd.
-Changing the interval from the Rearm Manager updates the real systemd timer, so the displayed value and the actual schedule stay in sync.
-
-Supported intervals:
-
-- `30m`
-- `1h`
-- `2h`
-- `4h`
-- `6h`
-- `12h`
-- `24h`
-
-A separate boot timer performs the initial Rearm approximately 5 minutes after boot. The recurring timer then follows the configured interval.
-
-# 🔧 Manual Rearm
-
-```bash
-sudo bash rearm.sh
-```
-
-# 💻 CLI Control Panel
-
-```bash
-sudo bash panel.sh
-```
+For implementation details, configuration options, commands, and module-specific requirements, refer to the corresponding module README.
 
 ---
 
-# 📊 Live DNS Monitor
+## 🛣️ Roadmap
 
-Monitor every DNS query in real-time.
-
-Example
-
-```
-TIME       CLIENT          TYPE    DOMAIN
-
-21:14:07   192.168.1.4     A       google.com
-
-21:14:08   192.168.1.7     AAAA    youtube.com
-
-21:14:09   192.168.1.3     A       github.com
-```
-
----
-
-# 🚫 Block Categories
-
-✔ Ads
-
-✔ Malware
-
-✔ Adult
-
-✔ Social
-
-✔ Custom
-
-Each category can contain unlimited blocklists.
+- [x] Establish the Smart Net Package repository
+- [x] Integrate the Smart DNS module
+- [x] Integrate the Smart CFP module
+- [x] Integrate the Smart Proxy Switcher module
+- [x] Integrate the Smart Gateway module
+- [ ] Standardize module interfaces and installation contracts
+- [ ] Build the unified package installer
+- [ ] Build the package-level service manager
+- [ ] Unify dependency detection and prerequisite handling
+- [ ] Add Smart Drive
+- [ ] Integrate Smart Drive into the unified installer
+- [ ] Add package-wide diagnostics and health reporting
+- [ ] Improve cross-module configuration and lifecycle management
 
 ---
 
-# ⚡ Smart Race Engine
+## 🤝 Contributing
 
-Instead of forwarding every request to a single DNS server...
+Smart Net is an evolving modular project. Contributions, bug reports, feature suggestions, and documentation improvements are welcome.
 
-Smart DNS Server races multiple upstream resolvers simultaneously and automatically returns the fastest trusted response.
-
-Benefits:
-
-- Lower latency
-- Better reliability
-- Automatic failover
-- IPv4 And IPv6 Resolver
-- Better browsing experience
+Before changing a service, please review its module README and preserve the separation between module-specific logic and package-level integration.
 
 ---
 
----
+## 📜 License
 
-# 🔒 Security Features
+Smart Net Package is distributed under the **Apache License 2.0**. See [LICENSE](LICENSE) for details.
 
-Smart DNS Server includes multiple layers of protection beyond simple DNS forwarding.
-
-### ✅ DNSSEC
-
-Validates DNS responses cryptographically to prevent DNS spoofing and cache poisoning attacks.
-
----
-
-### 🔐 DNS over TLS (DoT)
-
-Encrypts communication between Smart DNS Server and upstream resolvers, protecting DNS traffic from eavesdropping and manipulation.
-
----
-
-### 🛡 Access Control Lists (ACL)
-
-Restricts which clients are allowed to use the DNS server.
-
-Perfect for:
-
-- Home Networks
-- Office Networks
-- Guest Isolation
-- Private LANs
-
----
-
-### 🚦 DNS Rate Limiting
-
-Automatically limits excessive DNS requests from clients to mitigate:
-
-- DNS Flooding
-- Reflection Attacks
-- Misconfigured Devices
-- Malware Generated Queries
-
-while maintaining normal browsing performance.
-
----
-
-# 💻 Suitable OS
-
-- Debian 12 or 13
-- Ubuntu 24 or 26
-- Armbian (Orange Pi or Raspberry Pi)
-
----
-
-# 🎯 Designed For
-
-- Home Networks
-- Raspberry Pi
-- Orange Pi
-- Thin Clients
-- PCs, Mini PCs
-- VPS, Dedicated Server
-- Embedded Linux Devices
-
----
-
-# ❤️ Philosophy
-
-Smart DNS Server is designed around four principles:
-
-- Privacy First
-- Lightweight
-- Stability
-- Simplicity
-
-No telemetry.
-
-No cloud.
-
-No tracking.
-
-Only DNS.
-
----
-
-# 🛣 Roadmap
-
-- [x] Interactive Installer
-- [x] Race Engine
-- [x] Live DNS Monitor
-- [x] Block Manager
-- [x] Config Manager
-- [x] Automatic Rearm
-- [x] DNSSEC
-- [x] DNS-over-TLS (DoT)
-- [x] Access Control (ACL)
-- [x] DNS Rate Limiting
-- [ ] Web Dashboard
-- [ ] Docker Support
-- [ ] OpenWRT Support
-
----
-
-# 🤝 Contributions
-
-Pull requests are welcome.
-
-If you find bugs or have ideas,
-feel free to open an Issue.
-
----
-
-# 📜 License
-
-Apache 2.0 License
+Individual modules may include their own dependency and third-party license notices. Please review those notices when redistributing or modifying a module.
 
 ---
 
 <div align="center">
 
-### Designed for Orange Pi, Raspberry Pi and Every Debian Server
+## 🍊 Smart Net Package
 
-Made with ❤️ by **AmirShams-ir**
+### One Package. Five Services. Smarter Networking.
 
-**Smart Gateway • Smart DNS • Smart Proxy**
+**Smart DNS • Smart CFP • Smart Proxy Switcher • Smart Gateway • Smart Drive**
 
-⭐ Don't forget to Star this project!
+Built with ❤️ by **[AmirShams-ir](https://github.com/AmirShams-ir)**
+
+[⭐ Star the repository](https://github.com/AmirShams-ir/Smart-Net-Package) · [🐛 Report an issue](https://github.com/AmirShams-ir/Smart-Net-Package/issues)
 
 </div>
